@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Collector</title>
+    <style>
+        :root {
+            --primary-color: #4285f4;
+            --primary-light: #e8f0fe;
+            --secondary-color: #34a853;
+            --danger-color: #ea4335;
+            --warning-color: #fbbc05;
+            --text-color: #202124;
+            --text-light: #5f6368;
+            --border-color: #dadce0;
+            --bg-color: #ffffff;
+            --shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background-color: var(--bg-color);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+
+        .form-title {
+            font-size: 24px;
+            font-weight: 400;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        .form-description {
+            color: var(--text-light);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .form-container {
+            background-color: var(--bg-color);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            padding: 30px;
+        }
+
+        .question-group {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .question-group:last-child {
+            border-bottom: none;
+        }
+
+        .question-label {
+            display: block;
+            font-size: 16px;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .required::after {
+            content: " *";
+            color: var(--danger-color);
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px var(--primary-light);
+        }
+
+        .radio-group, .checkbox-group {
+            margin-top: 10px;
+        }
+
+        .radio-option, .checkbox-option {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .radio-option input, .checkbox-option input {
+            margin-right: 10px;
+        }
+
+        .textarea-field {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #3367d6;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary-color);
+            margin-right: 10px;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary-light);
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--text-light);
+            font-size: 12px;
+        }
+
+        .error-message {
+            color: var(--danger-color);
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .form-container {
+                padding: 20px;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .btn-secondary {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="form-title">Customer Feedback Form</h1>
+            <p class="form-description">Please take a few minutes to share your experience with us. Your feedback helps us improve our services.</p>
+        </header>
+
+        <form id="feedbackForm" class="form-container">
+            <!-- Personal Information -->
+            <div class="question-group">
+                <label class="question-label required" for="fullName">Full Name</label>
+                <input type="text" id="fullName" class="input-field" placeholder="Enter your full name">
+                <div class="error-message" id="nameError">Please enter your full name</div>
+            </div>
+
+            <div class="question-group">
+                <label class="question-label required" for="email">Email Address</label>
+                <input type="email" id="email" class="input-field" placeholder="Enter your email address">
+                <div class="error-message" id="emailError">Please enter a valid email address</div>
+            </div>
+
+            <!-- Rating -->
+            <div class="question-group">
+                <label class="question-label required">How would you rate our service?</label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="rating5" name="rating" value="5">
+                        <label for="rating5">Excellent</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="rating4" name="rating" value="4">
+                        <label for="rating4">Very Good</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="rating3" name="rating" value="3">
+                        <label for="rating3">Good</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="rating2" name="rating" value="2">
+                        <label for="rating2">Fair</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="rating1" name="rating" value="1">
+                        <label for="rating1">Poor</label>
+                    </div>
+                </div>
+                <div class="error-message" id="ratingError">Please select a rating</div>
+            </div>
+
+            <!-- Service Areas -->
+            <div class="question-group">
+                <label class="question-label">Which areas of our service did you use? (Select all that apply)</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-option">
+                        <input type="checkbox" id="service1" name="services" value="customer_support">
+                        <label for="service1">Customer Support</label>
+                    </div>
+                    <div class="checkbox-option">
+                        <input type="checkbox" id="service2" name="services" value="product_quality">
+                        <label for="service2">Product Quality</label>
+                    </div>
+                    <div class="checkbox-option">
+                        <input type="checkbox" id="service3" name="services" value="delivery">
+                        <label for="service3">Delivery</label>
+                    </div>
+                    <div class="checkbox-option">
+                        <input type="checkbox" id="service4" name="services" value="website">
+                        <label for="service4">Website Experience</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feedback -->
+            <div class="question-group">
+                <label class="question-label" for="feedback">Additional Comments or Suggestions</label>
+                <textarea id="feedback" class="input-field textarea-field" placeholder="Please share any additional feedback or suggestions..."></textarea>
+            </div>
+
+            <!-- Submit -->
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" id="clearBtn">Clear Form</button>
+                <button type="submit" class="btn btn-primary">Submit Feedback</button>
+            </div>
+        </form>
+
+        <div class="form-footer">
+            <p>This form is protected by reCAPTCHA and the Google <a href="#">Privacy Policy</a> and <a href="#">Terms of Service</a> apply.</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('feedbackForm');
+            const clearBtn = document.getElementById('clearBtn');
+            
+            // Form validation
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                let isValid = true;
+                
+                // Validate name
+                const nameField = document.getElementById('fullName');
+                const nameError = document.getElementById('nameError');
+                if (!nameField.value.trim()) {
+                    nameError.style.display = 'block';
+                    isValid = false;
+                } else {
+                    nameError.style.display = 'none';
+                }
+                
+                // Validate email
+                const emailField = document.getElementById('email');
+                const emailError = document.getElementById('emailError');
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailField.value.trim() || !emailRegex.test(emailField.value)) {
+                    emailError.style.display = 'block';
+                    isValid = false;
+                } else {
+                    emailError.style.display = 'none';
+                }
+                
+                // Validate rating
+                const ratingSelected = document.querySelector('input[name="rating"]:checked');
+                const ratingError = document.getElementById('ratingError');
+                if (!ratingSelected) {
+                    ratingError.style.display = 'block';
+                    isValid = false;
+                } else {
+                    ratingError.style.display = 'none';
+                }
+                
+                // If form is valid, submit
+                if (isValid) {
+                    // In a real application, you would send data to a server here
+                    alert('Thank you for your feedback!');
+                    form.reset();
+                }
+            });
+            
+            // Clear form
+            clearBtn.addEventListener('click', function() {
+                form.reset();
+                // Hide any visible error messages
+                document.querySelectorAll('.error-message').forEach(error => {
+                    error.style.display = 'none';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
